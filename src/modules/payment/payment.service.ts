@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma';
 import { RazorpayService } from './razorpay.service';
+import { EmailService } from '../email';
 import { PAYMENT_MESSAGES, LOG_MESSAGES } from '../../common/constants';
 import {
   BillingCycle,
@@ -33,6 +34,7 @@ export class PaymentService {
     private prisma: PrismaService,
     private razorpayService: RazorpayService,
     private configService: ConfigService,
+    private emailService: EmailService,
   ) {}
 
   /**
@@ -259,6 +261,37 @@ export class PaymentService {
     });
 
     this.logger.log(LOG_MESSAGES.PAYMENT_VERIFIED(orderId, userId, plan.key));
+
+    // Send payment success email (fire-and-forget)
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (user) {
+      const formatDate = (date: Date) =>
+        date.toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        });
+      const formattedAmount = `₹${(payment.amount / 100).toLocaleString('en-IN')}`;
+      const formattedCycle =
+        payment.billingCycle === (BillingCycle.ANNUAL as string)
+          ? 'Annual'
+          : 'Monthly';
+
+      this.emailService
+        .sendPaymentSuccessEmail(
+          user.email,
+          user.name,
+          plan.name,
+          formattedAmount,
+          formattedCycle,
+          formatDate(now),
+          formatDate(expiresAt),
+          paymentId,
+        )
+        .catch((err) =>
+          this.logger.error(LOG_MESSAGES.EMAIL_SEND_FAILED(user.email), err),
+        );
+    }
 
     return {
       success: true,

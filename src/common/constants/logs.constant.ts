@@ -81,6 +81,9 @@ export const LOG_MESSAGES = {
   EMAIL_VERIFICATION_SENT: (to: string) => `Verification email sent to ${to}`,
   EMAIL_RESET_SENT: (to: string) => `Password reset email sent to ${to}`,
   EMAIL_SEND_FAILED: (to: string) => `Failed to send email to ${to}`,
+  EMAIL_PAYMENT_SENT: (to: string) => `Payment confirmation email sent to ${to}`,
+  EMAIL_DEV_PAYMENT: (to: string, plan: string) =>
+    `[DEV] Payment success email for ${to}: plan ${plan}`,
 
   // Exceptions
   UNHANDLED_EXCEPTION: (message: string) => `Unhandled exception: ${message}`,
