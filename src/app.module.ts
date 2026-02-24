@@ -12,6 +12,7 @@ import {
   razorpayConfig,
   throttleConfig,
   emailConfig,
+  mailConfig,
 } from './config';
 import { PrismaModule } from './prisma';
 import { RedisModule, RedisService } from './redis';
@@ -20,6 +21,7 @@ import { JwtAuthGuard } from './common/guards';
 import { AuthModule } from './modules/auth';
 import { PaymentModule } from './modules/payment';
 import { HealthModule } from './modules/health';
+import { MailModule } from './modules/mail';
 
 @Module({
   imports: [
@@ -34,6 +36,7 @@ import { HealthModule } from './modules/health';
         razorpayConfig,
         throttleConfig,
         emailConfig,
+        mailConfig,
       ],
     }),
 
@@ -63,6 +66,7 @@ import { HealthModule } from './modules/health';
     AuthModule,
     PaymentModule,
     HealthModule,
+    MailModule,
   ],
   providers: [
     // Global Exception Filter

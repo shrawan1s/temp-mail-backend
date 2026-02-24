@@ -45,7 +45,9 @@ async function bootstrap() {
   // Swagger Configuration
   const swaggerConfig = new DocumentBuilder()
     .setTitle('TempMail API')
-    .setDescription('API documentation for TempMail Backend - Temporary Email Service')
+    .setDescription(
+      'API documentation for TempMail Backend - Temporary Email Service',
+    )
     .setVersion('1.0')
     .addBearerAuth(
       {
@@ -60,6 +62,7 @@ async function bootstrap() {
     )
     .addTag('Auth', 'Authentication and user management endpoints')
     .addTag('Payment', 'Subscription and payment endpoints')
+    .addTag('Mail', 'Temporary email mailbox management endpoints')
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
@@ -72,7 +75,9 @@ async function bootstrap() {
   await app.listen(port);
   logger.log(LOG_MESSAGES.SERVER_STARTED(port));
   logger.log(LOG_MESSAGES.API_AVAILABLE(port, API_CONFIG.PREFIX));
-  logger.log(`📚 Swagger docs available at http://localhost:${port}/${API_CONFIG.PREFIX}/docs`);
+  logger.log(
+    `📚 Swagger docs available at http://localhost:${port}/${API_CONFIG.PREFIX}/docs`,
+  );
 }
 
 void bootstrap();

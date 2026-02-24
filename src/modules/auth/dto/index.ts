@@ -11,11 +11,18 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { OAuthProvider } from 'src/common';
 
 export class RegisterDto {
-  @ApiProperty({ description: 'User email address', example: 'user@example.com' })
+  @ApiProperty({
+    description: 'User email address',
+    example: 'user@example.com',
+  })
   @IsEmail()
   email: string;
 
-  @ApiProperty({ description: 'Password (min 6 characters)', example: 'password123', minLength: 6 })
+  @ApiProperty({
+    description: 'Password (min 6 characters)',
+    example: 'password123',
+    minLength: 6,
+  })
   @IsString()
   @MinLength(6)
   password: string;
@@ -27,7 +34,10 @@ export class RegisterDto {
 }
 
 export class LoginDto {
-  @ApiProperty({ description: 'User email address', example: 'user@example.com' })
+  @ApiProperty({
+    description: 'User email address',
+    example: 'user@example.com',
+  })
   @IsEmail()
   email: string;
 
@@ -37,7 +47,10 @@ export class LoginDto {
 }
 
 export class VerifyEmailDto {
-  @ApiProperty({ description: 'User ID from registration', example: 'uuid-here' })
+  @ApiProperty({
+    description: 'User ID from registration',
+    example: 'uuid-here',
+  })
   @IsString()
   user_id: string;
 
@@ -47,13 +60,18 @@ export class VerifyEmailDto {
 }
 
 export class ResendVerificationDto {
-  @ApiProperty({ description: 'Email to resend verification code to', example: 'user@example.com' })
+  @ApiProperty({
+    description: 'Email to resend verification code to',
+    example: 'user@example.com',
+  })
   @IsEmail()
   email: string;
 }
 
 export class RefreshTokenDto {
-  @ApiPropertyOptional({ description: 'Refresh token for getting new access token' })
+  @ApiPropertyOptional({
+    description: 'Refresh token for getting new access token',
+  })
   @IsOptional()
   @IsString()
   refreshToken?: string;
@@ -74,7 +92,10 @@ export class OAuthLoginDto {
 }
 
 export class PasswordResetRequestDto {
-  @ApiProperty({ description: 'Email to send password reset link', example: 'user@example.com' })
+  @ApiProperty({
+    description: 'Email to send password reset link',
+    example: 'user@example.com',
+  })
   @IsEmail()
   email: string;
 }
@@ -123,7 +144,10 @@ export class UpdateSettingsDto {
   @IsBoolean()
   notifications?: boolean;
 
-  @ApiPropertyOptional({ description: 'List of blocked sender addresses', type: [String] })
+  @ApiPropertyOptional({
+    description: 'List of blocked sender addresses',
+    type: [String],
+  })
   @IsOptional()
   @IsArray()
   blocked_senders?: string[];
@@ -141,7 +165,10 @@ export class ChangePasswordDto {
 }
 
 export class DeleteAccountDto {
-  @ApiPropertyOptional({ description: 'Password for account verification (required for password-based accounts)' })
+  @ApiPropertyOptional({
+    description:
+      'Password for account verification (required for password-based accounts)',
+  })
   @IsOptional()
   @IsString()
   password?: string;

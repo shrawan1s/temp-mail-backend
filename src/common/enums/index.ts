@@ -38,3 +38,18 @@ export const PLAN_TIER_ORDER: Record<string, number> = {
   [PlanKey.PRO]: 1,
   [PlanKey.BUSINESS]: 2,
 };
+
+// MAIL ENUMS
+export enum MailboxStatus {
+  ACTIVE = 'active',
+  EXPIRED = 'expired',
+}
+
+export enum EmailIntent {
+  VERIFICATION = 'verification',
+  OTP = 'otp',
+  NEWSLETTER = 'newsletter',
+  PROMO = 'promo',
+  ALERT = 'alert',
+  OTHER = 'other',
+}

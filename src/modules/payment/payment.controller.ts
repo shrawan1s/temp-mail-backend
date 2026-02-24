@@ -7,7 +7,12 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { SkipThrottle } from '@nestjs/throttler';
-import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiBearerAuth,
+  ApiResponse,
+} from '@nestjs/swagger';
 import { PaymentService } from './payment.service';
 import { Public, CurrentUser, ICurrentUser } from '../../common/decorators';
 import { CreateOrderDto, VerifyPaymentDto } from './dto';
@@ -26,7 +31,10 @@ export class PaymentController {
    */
   @Public()
   @Get('plans')
-  @ApiOperation({ summary: 'Get subscription plans', description: 'Returns all available subscription plans' })
+  @ApiOperation({
+    summary: 'Get subscription plans',
+    description: 'Returns all available subscription plans',
+  })
   @ApiResponse({ status: 200, description: 'Plans retrieved successfully' })
   async getPlans() {
     return this.paymentService.getPlans();
@@ -37,9 +45,15 @@ export class PaymentController {
    */
   @Post('create-order')
   @ApiBearerAuth('JWT-auth')
-  @ApiOperation({ summary: 'Create payment order', description: 'Creates a Razorpay order for subscription purchase' })
+  @ApiOperation({
+    summary: 'Create payment order',
+    description: 'Creates a Razorpay order for subscription purchase',
+  })
   @ApiResponse({ status: 201, description: 'Order created successfully' })
-  @ApiResponse({ status: 400, description: 'Invalid plan or already subscribed' })
+  @ApiResponse({
+    status: 400,
+    description: 'Invalid plan or already subscribed',
+  })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   async createOrder(
     @CurrentUser() user: ICurrentUser,
@@ -60,9 +74,18 @@ export class PaymentController {
   @Post('verify')
   @HttpCode(HttpStatus.OK)
   @ApiBearerAuth('JWT-auth')
-  @ApiOperation({ summary: 'Verify payment', description: 'Verifies Razorpay payment and activates subscription' })
-  @ApiResponse({ status: 200, description: 'Payment verified, subscription activated' })
-  @ApiResponse({ status: 400, description: 'Invalid signature or order not found' })
+  @ApiOperation({
+    summary: 'Verify payment',
+    description: 'Verifies Razorpay payment and activates subscription',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Payment verified, subscription activated',
+  })
+  @ApiResponse({
+    status: 400,
+    description: 'Invalid signature or order not found',
+  })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   async verifyPayment(
     @CurrentUser() user: ICurrentUser,
@@ -81,7 +104,10 @@ export class PaymentController {
    */
   @Get('subscription')
   @ApiBearerAuth('JWT-auth')
-  @ApiOperation({ summary: 'Get subscription', description: 'Returns current user subscription status' })
+  @ApiOperation({
+    summary: 'Get subscription',
+    description: 'Returns current user subscription status',
+  })
   @ApiResponse({ status: 200, description: 'Subscription status returned' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   async getSubscription(@CurrentUser() user: ICurrentUser) {

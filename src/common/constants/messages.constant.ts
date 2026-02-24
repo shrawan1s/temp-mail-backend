@@ -107,3 +107,43 @@ export const ERROR_MESSAGES = {
   VALIDATION_FAILED: 'Validation failed',
   RATE_LIMIT_EXCEEDED: 'Rate limit exceeded. Please try again later.',
 } as const;
+
+// MAIL MESSAGES
+export const MAIL_MESSAGES = {
+  // Mailbox
+  MAILBOX_CREATED: 'Temporary mailbox created successfully',
+  MAILBOX_CREATION_FAILED: 'Failed to create temporary mailbox',
+  MAILBOX_FOUND: 'Mailbox found',
+  MAILBOX_NOT_FOUND: 'Mailbox not found',
+  MAILBOX_DELETED: 'Mailbox deleted successfully',
+  MAILBOX_DELETE_FAILED: 'Failed to delete mailbox',
+  MAILBOX_REFRESHED: 'Mailbox expiry extended successfully',
+  MAILBOX_REFRESH_FAILED: 'Failed to refresh mailbox',
+  MAILBOX_EXPIRED: 'This mailbox has expired',
+  MAILBOXES_FETCHED: 'Mailboxes fetched successfully',
+  MAILBOXES_FETCH_FAILED: 'Failed to fetch mailboxes',
+
+  // Plan Limits
+  MAILBOX_LIMIT_REACHED:
+    'Mailbox limit reached for your plan. Please upgrade to create more.',
+  EMAIL_LIMIT_REACHED: 'Email limit reached for this mailbox.',
+
+  // Inbox
+  INBOX_FETCHED: 'Inbox fetched successfully',
+  INBOX_FETCH_FAILED: 'Failed to fetch inbox',
+  INBOX_CLEARED: 'Inbox cleared successfully',
+  INBOX_CLEAR_FAILED: 'Failed to clear inbox',
+
+  // Email
+  EMAIL_FOUND: 'Email found',
+  EMAIL_NOT_FOUND: 'Email not found',
+  EMAIL_DELETED: 'Email deleted successfully',
+  EMAIL_DELETE_FAILED: 'Failed to delete email',
+  EMAIL_DELIVERED: 'Email delivered successfully',
+  EMAIL_DELIVERY_FAILED: 'Failed to deliver email',
+  EMAIL_ADDRESS_NOT_FOUND: 'No mailbox found for this address',
+
+  // Stats
+  STATS_FETCHED: 'Inbox stats fetched successfully',
+  STATS_FETCH_FAILED: 'Failed to fetch inbox stats',
+} as const;

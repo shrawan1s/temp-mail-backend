@@ -2,12 +2,19 @@ import { IsNotEmpty, IsString } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateOrderDto {
-  @ApiProperty({ description: 'Plan ID (UUID) to purchase', example: 'uuid-here' })
+  @ApiProperty({
+    description: 'Plan ID (UUID) to purchase',
+    example: 'uuid-here',
+  })
   @IsString()
   @IsNotEmpty()
   planId: string;
 
-  @ApiProperty({ description: 'Billing cycle', example: 'monthly', enum: ['monthly', 'annual'] })
+  @ApiProperty({
+    description: 'Billing cycle',
+    example: 'monthly',
+    enum: ['monthly', 'annual'],
+  })
   @IsString()
   @IsNotEmpty()
   billingCycle: string;

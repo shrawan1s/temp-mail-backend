@@ -81,7 +81,8 @@ export const LOG_MESSAGES = {
   EMAIL_VERIFICATION_SENT: (to: string) => `Verification email sent to ${to}`,
   EMAIL_RESET_SENT: (to: string) => `Password reset email sent to ${to}`,
   EMAIL_SEND_FAILED: (to: string) => `Failed to send email to ${to}`,
-  EMAIL_PAYMENT_SENT: (to: string) => `Payment confirmation email sent to ${to}`,
+  EMAIL_PAYMENT_SENT: (to: string) =>
+    `Payment confirmation email sent to ${to}`,
   EMAIL_DEV_PAYMENT: (to: string, plan: string) =>
     `[DEV] Payment success email for ${to}: plan ${plan}`,
 
@@ -90,4 +91,45 @@ export const LOG_MESSAGES = {
 
   // Rate Limiting
   RATE_LIMIT_EXCEEDED: (ip: string) => `Rate limit exceeded for IP: ${ip}`,
+
+  // Mail
+  MAILBOX_CREATED: (address: string, userId: string) =>
+    `Mailbox created: ${address} for user ${userId}`,
+  MAILBOX_DELETED: (mailboxId: string) => `Mailbox deleted: ${mailboxId}`,
+  MAILBOX_REFRESHED: (mailboxId: string) => `Mailbox refreshed: ${mailboxId}`,
+  MAILBOX_EXPIRED_CLEANUP: (count: number) =>
+    `Cleaned up ${count} expired mailboxes`,
+  MAIL_CREATE_ERROR: 'Mailbox creation error',
+  MAIL_GET_ERROR: 'Get mailbox error',
+  MAIL_LIST_ERROR: 'List mailboxes error',
+  MAIL_DELETE_ERROR: 'Delete mailbox error',
+  MAIL_REFRESH_ERROR: 'Refresh mailbox error',
+  MAIL_INBOX_ERROR: 'Inbox fetch error',
+  MAIL_EMAIL_ERROR: 'Email operation error',
+  MAIL_DELIVER_ERROR: 'Email delivery error',
+  MAIL_CLEANUP_ERROR: 'Mailbox cleanup error',
+
+  // SMTP Server
+  SMTP_STARTED: (port: number) => `📬 SMTP server listening on port ${port}`,
+  SMTP_STOPPED: 'SMTP server stopped',
+  SMTP_DISABLED: 'SMTP inbound is disabled — skipping SMTP server start',
+  SMTP_CONNECTION: (remoteAddress: string) =>
+    `SMTP connection from ${remoteAddress}`,
+  SMTP_EMAIL_RECEIVED: (from: string, to: string) =>
+    `Email received: ${from} → ${to}`,
+  SMTP_RECIPIENT_NOT_FOUND: (address: string) =>
+    `SMTP rejected — no active mailbox for ${address}`,
+  SMTP_EMAIL_STORED: (emailId: string, mailboxId: string) =>
+    `Email ${emailId} stored in mailbox ${mailboxId}`,
+  SMTP_PARSE_ERROR: 'Failed to parse incoming email',
+  SMTP_START_ERROR: 'Failed to start SMTP server',
+  SMTP_DELIVERY_FAILED: (address: string) =>
+    `Failed to deliver email to ${address}`,
+
+  // Scheduler
+  SCHEDULER_EXPIRED_CLEANUP: (count: number) =>
+    `Scheduled cleanup: marked ${count} mailboxes as expired`,
+  SCHEDULER_PURGED: (emails: number, mailboxes: number) =>
+    `Purged ${emails} emails and ${mailboxes} expired mailboxes`,
+  SCHEDULER_PURGE_ERROR: 'Failed to purge expired mailbox data',
 } as const;

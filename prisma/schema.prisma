@@ -38,6 +38,7 @@ model User {
   passwordResets PasswordReset[]
   sessions      Session[]
   settings       UserSettings?
+  mailboxes     TempMailbox[]
   
   @@map("users")
 }
@@ -156,4 +157,67 @@ model Payment {
   createdAt       DateTime @default(now())
   
   @@map("payments")
+}
+
+// MAIL MODELS
+
+model TempMailbox {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  address     String   @unique
+  domain      String   @default("tempmail.pro")
+  label       String?
+  status      String   @default("active")
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  emails      TempEmail[]
+
+  @@index([userId])
+  @@index([address])
+  @@index([expiresAt])
+  @@index([status])
+  @@map("temp_mailboxes")
+}
+
+model TempEmail {
+  id          String   @id @default(uuid())
+  mailboxId   String
+  mailbox     TempMailbox @relation(fields: [mailboxId], references: [id], onDelete: Cascade)
+  fromAddress String
+  fromName    String?
+  subject     String
+  preview     String
+  body        String
+  headers     Json?
+  isRead      Boolean  @default(false)
+  isSpam      Boolean  @default(false)
+  spamScore   Float?
+  intent      String   @default("other")
+  labels      String[] @default([])
+  summary     String?
+  receivedAt  DateTime @default(now())
+
+  attachments EmailAttachment[]
+
+  @@index([mailboxId])
+  @@index([receivedAt])
+  @@index([isSpam])
+  @@map("temp_emails")
+}
+
+model EmailAttachment {
+  id          String   @id @default(uuid())
+  emailId     String
+  email       TempEmail @relation(fields: [emailId], references: [id], onDelete: Cascade)
+  filename    String
+  mimeType    String
+  size        Int
+  storageKey  String
+  createdAt   DateTime @default(now())
+
+  @@index([emailId])
+  @@map("email_attachments")
 }
